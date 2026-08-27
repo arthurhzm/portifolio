@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arthur Marena — Desenvolvedor de sistemas, sites & apps</title>
+<meta name="description" content="Crio programas de computador sob medida para o seu negócio: sistemas de gestão e agendamento, sites, aplicativos e automações. Bady Bassitt / Rio Preto — SP.">
+<meta name="author" content="Arthur Marena">
+<meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101015" media="(prefers-color-scheme: dark)">
+<!-- Preview ao compartilhar no WhatsApp / redes -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arthur Marena — Desenvolvedor de sistemas, sites & apps">
+<meta property="og:description" content="Crio sistemas, sites, apps e automações sob medida para o seu negócio. Fale comigo no WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{ color-scheme:light dark; }
+  html{ background:#FBFBFD; }
+  img{ max-width:100%; }
+</style>
+<style>
+  :root {
+    --paper:#FBFBFD; --card:#FFFFFF; --ink:#17171C; --muted:#5B5B67;
+    --faint:#8A8A96; --line:#E7E7EE; --accent:#2743D6; --accent-soft:rgba(39,67,214,.08);
+    --serif: ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono: ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --maxw:820px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#101015; --card:#16161D; --ink:#ECECF2; --muted:#A2A2AE;
+      --faint:#6E6E7A; --line:#26262F; --accent:#8394FF; --accent-soft:rgba(131,148,255,.12); }
+  }
+  :root[data-theme="light"]{ --paper:#FBFBFD; --card:#FFFFFF; --ink:#17171C; --muted:#5B5B67;
+    --faint:#8A8A96; --line:#E7E7EE; --accent:#2743D6; --accent-soft:rgba(39,67,214,.08); }
+  :root[data-theme="dark"]{ --paper:#101015; --card:#16161D; --ink:#ECECF2; --muted:#A2A2AE;
+    --faint:#6E6E7A; --line:#26262F; --accent:#8394FF; --accent-soft:rgba(131,148,255,.12); }
+
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* language toggle */
+  [data-lang="pt"] .en{ display:none; }
+  [data-lang="en"] .pt{ display:none; }
+
+  /* top bar */
+  .bar{ position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--paper) 88%, transparent);
+    backdrop-filter:saturate(1.1) blur(8px); border-bottom:1px solid var(--line); }
+  .bar .wrap{ display:flex; align-items:center; justify-content:space-between; height:56px; }
+  .brand{ font-family:var(--mono); font-size:13px; letter-spacing:.02em; color:var(--ink); text-decoration:none; }
+  .brand b{ color:var(--accent); font-weight:600; }
+  .controls{ display:flex; gap:8px; }
+  .seg{ display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button{ font-family:var(--mono); font-size:12px; padding:6px 10px; border:0; background:transparent;
+    color:var(--muted); cursor:pointer; }
+  .seg button[aria-pressed="true"]{ background:var(--accent-soft); color:var(--accent); }
+  .icon-btn{ border:1px solid var(--line); background:transparent; border-radius:8px; width:34px; cursor:pointer;
+    color:var(--muted); font-size:14px; }
+  button:focus-visible,a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+  /* hero */
+  header.hero{ padding:88px 0 56px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 18px; }
+  .name{ font-family:var(--serif); font-weight:600; font-size:clamp(40px,8vw,68px); line-height:1.02;
+    letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance; }
+  .lede{ font-size:clamp(18px,2.4vw,21px); color:var(--muted); max-width:62ch; margin:0 0 20px; text-wrap:pretty; }
+  .loc{ font-family:var(--mono); font-size:12px; color:var(--faint); margin:0 0 26px; letter-spacing:.02em; }
+  .contact-row{ display:flex; flex-wrap:wrap; gap:10px 20px; font-family:var(--mono); font-size:13px; align-items:center; }
+  .contact-row a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .contact-row a:hover{ color:var(--accent); border-color:var(--accent); }
+  .contact-row a.cta{ background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; }
+  .contact-row a.cta:hover{ opacity:.9; color:#fff; }
+  @media (prefers-color-scheme: dark){ .contact-row a.cta{ color:#0c0c12; } .contact-row a.cta:hover{ color:#0c0c12; } }
+  :root[data-theme="dark"] .contact-row a.cta{ color:#0c0c12; }
+  :root[data-theme="light"] .contact-row a.cta{ color:#fff; }
+
+  /* sections */
+  section{ padding:44px 0; border-top:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin:0 0 12px; }
+  .sec-num{ font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .sec-title{ font-family:var(--serif); font-size:clamp(24px,4vw,30px); font-weight:600; letter-spacing:-.01em; margin:0; }
+  .sec-intro{ color:var(--muted); margin:0 0 28px; max-width:60ch; }
+
+  /* services */
+  .svc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .svc{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .svc h3{ font-family:var(--serif); font-size:19px; font-weight:600; margin:0 0 8px; letter-spacing:-.01em; }
+  .svc p{ color:var(--muted); font-size:14.5px; margin:0; }
+  .svc .ico{ font-size:20px; display:block; margin:0 0 10px; }
+
+  /* project */
+  .project{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 26px 22px;
+    margin-bottom:20px; }
+  .project h3{ font-family:var(--serif); font-size:22px; font-weight:600; margin:0 0 4px; letter-spacing:-.01em; }
+  .project .role{ font-family:var(--mono); font-size:12px; color:var(--accent); margin:0 0 14px; letter-spacing:.02em; }
+  .project p{ color:var(--muted); margin:0 0 16px; max-width:64ch; }
+  .feat{ list-style:none; padding:0; margin:0 0 18px; display:grid; gap:8px; }
+  .feat li{ position:relative; padding-left:20px; color:var(--ink); font-size:15px; }
+  .feat li::before{ content:"→"; position:absolute; left:0; color:var(--accent); font-family:var(--mono); }
+  .feat-note{ font-family:var(--mono); font-size:11px; color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin:0 0 8px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:7px; }
+  .tag{ font-family:var(--mono); font-size:11.5px; color:var(--muted); border:1px solid var(--line);
+    padding:3px 9px; border-radius:999px; background:var(--paper); }
+  .edit{ color:var(--accent); font-family:var(--mono); font-size:12px; }
+
+  /* timeline */
+  .tl{ display:grid; gap:0; }
+  .tl-item{ display:grid; grid-template-columns:130px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .tl-item:last-child{ border-bottom:0; }
+  .tl-when{ font-family:var(--mono); font-size:12px; color:var(--faint); padding-top:3px; }
+  .tl-role{ font-weight:600; margin:0 0 2px; }
+  .tl-org{ color:var(--muted); font-size:14px; margin:0 0 8px; }
+  .tl-desc{ color:var(--muted); font-size:14.5px; margin:0; max-width:60ch; }
+
+  /* stack */
+  .stack-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+  .stack-col h4{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--faint); margin:0 0 12px; }
+  .stack-col .tags{ gap:8px; }
+
+  footer{ padding:48px 0 72px; border-top:1px solid var(--line); }
+  .foot-cta{ font-family:var(--serif); font-size:clamp(22px,4vw,28px); font-weight:600; margin:0 0 16px; letter-spacing:-.01em; }
+  .foot-note{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:28px; }
+
+  @media (max-width:560px){
+    .tl-item{ grid-template-columns:1fr; gap:4px; }
+    header.hero{ padding:64px 0 44px; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">arthur<b>.dev</b></a>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="pt" aria-pressed="true" onclick="setLang('pt')">PT</button>
+        <button id="en" aria-pressed="false" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar tema" onclick="toggleTheme()">◐</button>
+    </div>
+  </div>
+</div>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="pt">Desenvolvedor · Sistemas, sites &amp; apps sob medida</span><span class="en">Developer · Custom systems, sites &amp; apps</span></p>
+    <h1 class="name">Arthur Marena</h1>
+    <p class="lede">
+      <span class="pt">Eu crio programas de computador para o seu negócio. Um sistema para organizar clientes e horários, um site para você aparecer na internet, um aplicativo no celular ou uma automação que faz sozinha aquela tarefa chata e repetitiva. Cuido de tudo, do começo ao fim — e continuo dando suporte depois de pronto.</span>
+      <span class="en">I build software for your business. A system to organize clients and appointments, a website to get you online, a mobile app, or automation that handles the boring, repetitive task for you. I take care of everything, start to finish — and keep supporting it after launch.</span>
+    </p>
+    <p class="loc"><span class="pt">Bady Bassitt / Rio Preto · São Paulo · atendo de qualquer lugar</span><span class="en">Bady Bassitt / Rio Preto · Brazil · working remotely worldwide</span></p>
+    <div class="contact-row">
+      <a class="cta" href="https://wa.me/5517981967697" target="_blank" rel="noopener"><span class="pt">Falar no WhatsApp</span><span class="en">Message on WhatsApp</span></a>
+      <a href="mailto:arthurzhm2@gmail.com">arthurzhm2@gmail.com</a>
+      <a href="https://github.com/arthurhzm" target="_blank" rel="noopener">github.com/arthurhzm</a>
+      <a href="https://www.linkedin.com/in/arthurhzm" target="_blank" rel="noopener">linkedin.com/in/arthurhzm</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title"><span class="pt">O que posso fazer por você</span><span class="en">What I can build for you</span></h2>
+    </div>
+    <p class="sec-intro"><span class="pt">Não precisa entender de tecnologia. Você me conta o problema do seu dia a dia e eu resolvo com software feito sob medida.</span><span class="en">No tech knowledge needed. You tell me the day-to-day problem and I solve it with custom-built software.</span></p>
+    <div class="svc-grid">
+      <div class="svc">
+        <span class="ico">📅</span>
+        <h3><span class="pt">Sistema de gestão &amp; agendamento</span><span class="en">Management &amp; booking system</span></h3>
+        <p><span class="pt">Um painel para organizar clientes, horários, serviços e pagamentos — e o seu cliente marca o horário sozinho pelo celular, a qualquer hora.</span><span class="en">A dashboard to organize clients, schedules, services and payments — and your customer books their own slot from the phone, anytime.</span></p>
+      </div>
+      <div class="svc">
+        <span class="ico">🌐</span>
+        <h3><span class="pt">Site &amp; página do negócio</span><span class="en">Website &amp; business page</span></h3>
+        <p><span class="pt">Um site rápido e bonito para o seu negócio ser encontrado no Google, passar confiança e receber contatos de clientes novos.</span><span class="en">A fast, good-looking site so your business gets found on Google, looks trustworthy and brings in new customers.</span></p>
+      </div>
+      <div class="svc">
+        <span class="ico">📱</span>
+        <h3><span class="pt">Aplicativo no celular</span><span class="en">Mobile app</span></h3>
+        <p><span class="pt">Um app que funciona direto no celular do cliente, sem precisar baixar na loja — abre, instala na tela inicial e pronto.</span><span class="en">An app that runs right on the customer's phone, no app-store download — open it, add to the home screen, done.</span></p>
+      </div>
+      <div class="svc">
+        <span class="ico">⚙️</span>
+        <h3><span class="pt">Automação de tarefas</span><span class="en">Task automation</span></h3>
+        <p><span class="pt">Aquela tarefa manual que toma seu tempo toda semana? Eu transformo em algo que roda sozinho, no automático, sem erro.</span><span class="en">That manual task eating your time every week? I turn it into something that runs by itself, automatically, without mistakes.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title"><span class="pt">Projetos que construí</span><span class="en">Things I've built</span></h2>
+    </div>
+    <p class="sec-intro"><span class="pt">Exemplos reais, do começo ao fim — projetados e programados por mim.</span><span class="en">Real examples, start to finish — designed and coded by me.</span></p>
+
+    <article class="project">
+      <h3>barberOS</h3>
+      <p class="role"><span class="pt">Sistema completo para barbearias · agenda + autoatendimento</span><span class="en">Complete barbershop system · scheduling + self-service</span></p>
+      <p>
+        <span class="pt">Um sistema completo para barbearias. O dono controla agenda, clientes, serviços e pagamentos num painel — e o cliente final marca o próprio horário pelo celular, sozinho. Várias barbearias usam o mesmo sistema, cada uma com seus dados totalmente separados e seguros. Projetei e construí tudo do zero: painel, site de agendamento e a parte que roda por trás.</span>
+        <span class="en">A complete system for barbershops. The owner manages calendar, clients, services and payments from a dashboard — and the end customer books their own slot from the phone. Many shops run on the same system, each with fully separated, secure data. I designed and built all of it from scratch: dashboard, booking app and the engine behind it.</span>
+      </p>
+      <p class="feat-note"><span class="pt">Detalhes técnicos</span><span class="en">Technical details</span></p>
+      <ul class="feat">
+        <li><span class="pt">Backend em <b>.NET 8</b> como <b>monolito modular + CQRS (MediatR)</b>, separado por contextos: Identity, Tenants, Scheduling, Billing, Notifications e Analytics.</span><span class="en"><b>.NET 8</b> backend as a <b>modular monolith + CQRS (MediatR)</b>, split by contexts: Identity, Tenants, Scheduling, Billing, Notifications and Analytics.</span></li>
+        <li><span class="pt">Multi-tenancy real por <b>schema por tenant</b> no PostgreSQL: middleware resolve o tenant e ajusta o <code>search_path</code>, garantindo isolamento de dados por barbearia.</span><span class="en">True multi-tenancy via <b>schema-per-tenant</b> in PostgreSQL: middleware resolves the tenant and sets the <code>search_path</code>, guaranteeing per-shop data isolation.</span></li>
+        <li><span class="pt">Autenticação <b>JWT + refresh tokens</b> e <b>OTP</b> via Redis; agenda em tempo real com <b>SignalR</b> e tarefas assíncronas em <b>Hangfire</b>.</span><span class="en"><b>JWT + refresh tokens</b> and <b>OTP</b> auth via Redis; real-time calendar over <b>SignalR</b> and background jobs with <b>Hangfire</b>.</span></li>
+        <li><span class="pt">Front-end em <b>React 18 + Vite</b> com TanStack Query/Router, shadcn/ui e Tailwind; PWA e i18n (PT-BR, EN, ES); infra local em <b>Docker Compose</b>.</span><span class="en"><b>React 18 + Vite</b> front-end with TanStack Query/Router, shadcn/ui and Tailwind; PWA and i18n (PT-BR, EN, ES); local infra via <b>Docker Compose</b>.</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">.NET 8 / C#</span><span class="tag">CQRS / MediatR</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span><span class="tag">SignalR</span><span class="tag">Hangfire</span>
+        <span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">Vite</span>
+        <span class="tag">Docker</span><span class="tag">PWA</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3><span class="pt">Fábrica automática de vídeos (Minecraft)</span><span class="en">Automatic video factory (Minecraft)</span></h3>
+      <p class="role"><span class="pt">Automação · o computador cria e publica os vídeos sozinho</span><span class="en">Automation · the computer creates and publishes videos on its own</span></p>
+      <p>
+        <span class="pt">Uma "fábrica" de vídeos que funciona sozinha: o computador cria, monta e publica Shorts de Minecraft no YouTube sem eu precisar mexer em nada. Montei toda a esteira — da criação do vídeo à publicação automática — para gerar conteúdo em escala, no piloto automático.</span>
+        <span class="en">A video "factory" that runs itself: the computer creates, assembles and publishes Minecraft Shorts to YouTube with zero manual work. I built the whole line — from generating the video to publishing it automatically — to produce content at scale, on autopilot.</span>
+      </p>
+      <p class="feat-note"><span class="pt">Detalhes técnicos</span><span class="en">Technical details</span></p>
+      <ul class="feat">
+        <li><span class="pt">Automação <b>headless do Blender</b> (bpy/Python): personagem UV-mapeado, simulação de fluidos Mantaflow e render Cycles em GPU, orquestrados por linha de comando.</span><span class="en"><b>Headless Blender</b> automation (bpy/Python): UV-mapped character, Mantaflow fluid simulation and GPU Cycles rendering, driven from the command line.</span></li>
+        <li><span class="pt">Arquitetura de <b>engines de conteúdo plugáveis</b> (A/B/C) por trás de um serviço de geração único, validado por testes.</span><span class="en"><b>Pluggable content engines</b> (A/B/C) behind a single generation service, guarded by tests.</span></li>
+        <li><span class="pt">Publicação no YouTube via <b>OAuth2 + Data API</b>, com invariante de segurança (upload sempre privado) e passo separado e governado para tornar público.</span><span class="en">YouTube publishing via <b>OAuth2 + Data API</b>, with a safety invariant (uploads always private) and a separate governed step to go public.</span></li>
+        <li><span class="pt">Composição de vídeo/áudio em <b>FFmpeg</b>: HUD, contadores, SFX sintetizados e trilha original livre de direitos.</span><span class="en"><b>FFmpeg</b> video/audio compositing: HUD, counters, synthesized SFX and an original royalty-free score.</span></li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Node.js</span><span class="tag">JavaScript (ESM)</span><span class="tag">Python</span>
+        <span class="tag">Blender / bpy</span><span class="tag">FFmpeg</span><span class="tag">YouTube API</span>
+        <span class="tag">OAuth2</span><span class="tag">GPU / Cycles</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title"><span class="pt">Experiência</span><span class="en">Experience</span></h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-when">11/2025 — <span class="pt">atual</span><span class="en">present</span></div>
+        <div>
+          <p class="tl-role"><span class="pt">Desenvolvedor Full Stack</span><span class="en">Full Stack Developer</span> · Setpar Empreendimentos</p>
+          <p class="tl-org"><span class="pt">São Paulo · Híbrido</span><span class="en">São Paulo · Hybrid</span></p>
+          <p class="tl-desc"><span class="pt">Desenvolvo e mantenho módulos completos de um sistema de gestão (ERP) imobiliário em produção, da ideia à entrega. Modernizo sistemas antigos para uma versão web atual, entregando módulos financeiros, de contratos e assinatura digital.</span><span class="en">I build and maintain complete modules of a production real-estate management system (ERP), from idea to delivery. I modernize legacy systems into an up-to-date web version, shipping finance, contract and digital-signature modules.</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">09/2025 — 11/2025</div>
+        <div>
+          <p class="tl-role"><span class="pt">Desenvolvedor Full Stack</span><span class="en">Full Stack Developer</span> · UNILAGO</p>
+          <p class="tl-org"><span class="pt">São José do Rio Preto · Presencial</span><span class="en">São José do Rio Preto · On-site</span></p>
+          <p class="tl-desc"><span class="pt">Líder técnico na reconstrução do portal usado pelos alunos da faculdade. Modernizei o sistema antigo para uma versão nova, mais rápida e organizada, que também funciona como app no celular.</span><span class="en">Tech lead on the rebuild of the college's student portal. I modernized the old system into a new, faster and cleaner version that also works as a mobile app.</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-when">05/2023 — 05/2025</div>
+        <div>
+          <p class="tl-role"><span class="pt">Desenvolvedor Web</span><span class="en">Web Developer</span> · TechTrust</p>
+          <p class="tl-org"><span class="pt">Soluções em TI e Processos</span><span class="en">IT &amp; Process Solutions</span></p>
+          <p class="tl-desc"><span class="pt">Desenvolvimento de sites e sistemas web completos, da tela que o usuário vê à lógica que roda por trás, incluindo banco de dados e publicação no ar.</span><span class="en">Built complete websites and web systems, from the screen the user sees to the logic running behind it, including databases and going live in production.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title"><span class="pt">Ferramentas que uso</span><span class="en">Tools I use</span></h2>
+    </div>
+    <p class="sec-intro"><span class="pt">Para os curiosos e para quem é da área — as tecnologias por trás do meu trabalho.</span><span class="en">For the curious and the technical — the tech behind my work.</span></p>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4><span class="pt">Linguagens</span><span class="en">Languages</span></h4>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">C#</span>
+          <span class="tag">Python</span><span class="tag">PHP</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="pt">Front-end</span><span class="en">Front-end</span></h4>
+        <div class="tags">
+          <span class="tag">React 18</span><span class="tag">Vite</span><span class="tag">TanStack Query</span>
+          <span class="tag">Tailwind CSS</span><span class="tag">shadcn/ui</span><span class="tag">Zod</span><span class="tag">PWA</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="pt">Backend &amp; dados</span><span class="en">Backend &amp; data</span></h4>
+        <div class="tags">
+          <span class="tag">.NET 8</span><span class="tag">REST / APIs</span><span class="tag">EF Core</span>
+          <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">JWT / OAuth2</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4><span class="pt">Automação &amp; ferramentas</span><span class="en">Automation &amp; tooling</span></h4>
+        <div class="tags">
+          <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Bash / PowerShell</span>
+          <span class="tag">FFmpeg</span><span class="tag">Blender / bpy</span><span class="tag">Gemini API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-cta"><span class="pt">Tem uma ideia ou um problema no seu negócio? Bora resolver.</span><span class="en">Got an idea or a problem in your business? Let's solve it.</span></p>
+    <div class="contact-row">
+      <a class="cta" href="https://wa.me/5517981967697" target="_blank" rel="noopener"><span class="pt">Falar no WhatsApp</span><span class="en">Message on WhatsApp</span></a>
+      <a href="mailto:arthurzhm2@gmail.com">arthurzhm2@gmail.com</a>
+      <a href="https://github.com/arthurhzm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/arthurhzm" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="foot-note">© <span id="yr"></span> Arthur Marena · Bady Bassitt / Rio Preto · <span class="pt">Feito à mão</span><span class="en">Handcrafted</span></p>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.documentElement.setAttribute('data-lang', l);
+    document.getElementById('pt').setAttribute('aria-pressed', l==='pt');
+    document.getElementById('en').setAttribute('aria-pressed', l==='en');
+    document.documentElement.setAttribute('lang', l==='pt'?'pt-BR':'en');
+  }
+  function currentTheme(){
+    return document.documentElement.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function toggleTheme(){
+    var t = currentTheme()==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  }
+  document.documentElement.setAttribute('data-lang','pt');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
